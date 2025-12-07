@@ -1,0 +1,117 @@
+/*
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin theme editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
+ */
+{
+  "sections": {
+    "hero": {
+      "type": "hero",
+      "settings": {
+        "image": "shopify://shop_images/bg-test.jpg",
+        "overlay_opacity": 10,
+        "section_height": 80,
+        "heading": "Elevate Your Style",
+        "heading_size": 4.6,
+        "text": "<p>Discover our latest collection designed for the modern and cool individual.</p>",
+        "subheading_size": 1.8,
+        "text_alignment": "left",
+        "text_alignment_mobile": "center",
+        "button_label_1": "Shop Now",
+        "button_link_1": "shopify://collections/cool-and-crazy",
+        "button_label_2": "Learn More",
+        "button_link_2": "shopify://collections",
+        "text_color": "#003e56",
+        "button_transparent": true,
+        "button_bg_color": "#ffffff",
+        "button_text_color": "#000000",
+        "button_bg_color_inverse": "#ffffff",
+        "padding_top": 0,
+        "padding_bottom": 0
+      }
+    },
+    "featured_collection": {
+      "type": "featured-collection",
+      "settings": {
+        "title": "Featured Collection For You",
+        "title_alignment": "center",
+        "collection": "the-ultimate-og-collection",
+        "product_limit": 8,
+        "columns_desktop": 4,
+        "bg_color": "#ffffff",
+        "text_color": "#121212",
+        "card_text_alignment": "left",
+        "padding_top": 36,
+        "padding_bottom": 36
+      }
+    },
+    "collection_card_CVhRh8": {
+      "type": "collection-card",
+      "blocks": {
+        "collection_MVxVpE": {
+          "type": "collection",
+          "settings": {
+            "collection": "hydrogen",
+            "image": "shopify://shop_images/bg-test.jpg",
+            "title": "Chargers",
+            "width": "33.33%",
+            "content_position": "top_left"
+          }
+        },
+        "collection_GnMxXL": {
+          "type": "collection",
+          "settings": {
+            "collection": "the-ultimate-og-collection",
+            "image": "shopify://shop_images/theme_cover_image.jpg",
+            "title": "Organizers",
+            "width": "66.66%",
+            "content_position": "top_left"
+          }
+        },
+        "collection_PR88Jf": {
+          "type": "collection",
+          "settings": {
+            "collection": "cool-and-crazy",
+            "image": "shopify://shop_images/bg-test.jpg",
+            "title": "Bestsellers",
+            "width": "66.66%",
+            "content_position": "top_left"
+          }
+        },
+        "collection_LqXCqr": {
+          "type": "collection",
+          "settings": {
+            "collection": "automated-collection",
+            "image": "shopify://shop_images/gift_card.png",
+            "title": "Decor",
+            "width": "33.33%",
+            "content_position": "top_left"
+          }
+        }
+      },
+      "block_order": [
+        "collection_MVxVpE",
+        "collection_GnMxXL",
+        "collection_PR88Jf",
+        "collection_LqXCqr"
+      ],
+      "name": "Collection Grid",
+      "settings": {
+        "title": "Shop by Collection",
+        "section_height": 450,
+        "spacing": 8,
+        "padding_top": 36,
+        "padding_bottom": 36
+      }
+    }
+  },
+  "order": [
+    "hero",
+    "featured_collection",
+    "collection_card_CVhRh8"
+  ]
+}

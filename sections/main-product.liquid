@@ -1,0 +1,276 @@
+<div class="product-page section-{{ section.id }}-padding">
+  <div class="product-image">
+    {% if product.featured_image != blank %}
+      {{ product.featured_image | image_url: width: 1000 | image_tag: 
+        class: 'product-featured-image',
+        widths: '375, 550, 750, 1100, 1500',
+        loading: 'eager',
+        alt: product.featured_image.alt | escape
+      }}
+    {% else %}
+      {{ 'product-1' | placeholder_svg_tag: 'product-featured-image placeholder-svg' }}
+    {% endif %}
+  </div>
+  
+  <div class="product-details">
+    <h1 class="product-title">{{ product.title }}</h1>
+    <p class="product-price">
+      {% if product.compare_at_price > product.price %}
+        <span class="price-item price-item--regular">{{ product.price | money }}</span>
+        <s class="price-item price-item--sale">{{ product.compare_at_price | money }}</s>
+      {% else %}
+        {{ product.price | money }}
+      {% endif %}
+    </p>
+    
+    <div class="product-description rte">
+      {{ product.description }}
+    </div>
+    
+    {% form 'product', product %}
+      <input type="hidden" name="id" value="{{ product.selected_or_first_available_variant.id }}">
+      <div class="product-form__buttons">
+        <button type="submit" name="add" class="product-form__submit button">
+          <span>Add to cart</span>
+        </button>
+      </div>
+    {% endform %}
+  </div>
+</div>
+
+{% style %}
+  .section-{{ section.id }}-padding {
+    padding-top: {{ section.settings.padding_top | times: 0.75 | round: 0 }}px;
+    padding-bottom: {{ section.settings.padding_bottom | times: 0.75 | round: 0 }}px;
+  }
+
+  @media screen and (min-width: 750px) {
+    .section-{{ section.id }}-padding {
+      padding-top: {{ section.settings.padding_top }}px;
+      padding-bottom: {{ section.settings.padding_bottom }}px;
+    }
+  }
+
+  .product-page {
+    display: flex;
+    flex-direction: column;
+    gap: 40px;
+    padding-left: 2rem;
+    padding-right: 2rem;
+    max-width: 1200px;
+    margin: 0 auto;
+  }
+
+  @media screen and (min-width: 750px) {
+    .product-page {
+      flex-direction: row;
+      align-items: flex-start;
+      padding-left: 5rem;
+      padding-right: 5rem;
+    }
+  }
+
+  /* Image Column */
+  .product-image {
+    flex: 1;
+    width: 100%;
+  }
+
+  .product-featured-image {
+    width: 100%;
+    height: auto;
+    border-radius: 8px;
+    opacity: {{ section.settings.image_opacity | divided_by: 100.0 }};
+    transition: opacity 0.3s ease;
+  }
+
+  /* Details Column */
+  .product-details {
+    flex: 1;
+    width: 100%;
+    text-align: {{ section.settings.text_alignment }};
+  }
+
+  .product-title {
+    font-size: {{ section.settings.title_size }}px;
+    margin-bottom: 10px;
+    line-height: 1.2;
+    color: {{ section.settings.text_color }};
+  }
+
+  .product-price {
+    font-size: {{ section.settings.price_size }}px;
+    color: {{ section.settings.text_color }};
+    margin-bottom: 20px;
+    font-weight: 500;
+  }
+  
+  .price-item--sale {
+    opacity: 0.6;
+    margin-left: 10px;
+    text-decoration: line-through;
+    font-size: 0.9em;
+  }
+
+  .product-description {
+    margin-bottom: 30px;
+    line-height: 1.6;
+    color: {{ section.settings.text_color }};
+    opacity: 0.9;
+  }
+
+  /* Buttons */
+  .product-form__buttons {
+    display: flex;
+    justify-content: {{ section.settings.button_alignment }};
+  }
+
+  .product-form__submit {
+    background-color: {{ section.settings.button_bg_color }};
+    color: {{ section.settings.button_text_color }};
+    border: none;
+    padding: 12px 30px;
+    font-size: 1rem;
+    cursor: pointer;
+    transition: background-color 0.2s;
+    width: 100%;
+    max-width: 300px;
+    border-radius: 4px;
+    font-weight: 600;
+  }
+
+  .product-form__submit:hover {
+    opacity: 0.9;
+  }
+  
+  @media screen and (min-width: 750px) {
+     .product-form__submit {
+        width: auto;
+     }
+  }
+{% endstyle %}
+
+{% schema %}
+{
+  "name": "Product Information",
+  "tag": "section",
+  "class": "section",
+  "settings": [
+    {
+      "type": "header",
+      "content": "Image Settings"
+    },
+    {
+      "type": "range",
+      "id": "image_opacity",
+      "min": 50,
+      "max": 100,
+      "step": 5,
+      "unit": "%",
+      "label": "Image Opacity",
+      "default": 100
+    },
+    {
+      "type": "header",
+      "content": "Text Settings"
+    },
+    {
+      "type": "select",
+      "id": "text_alignment",
+      "options": [
+        { "value": "left", "label": "Left" },
+        { "value": "center", "label": "Center" },
+        { "value": "right", "label": "Right" }
+      ],
+      "default": "left",
+      "label": "Text Alignment"
+    },
+    {
+      "type": "range",
+      "id": "title_size",
+      "min": 16,
+      "max": 60,
+      "step": 1,
+      "unit": "px",
+      "label": "Title Font Size",
+      "default": 40
+    },
+    {
+      "type": "range",
+      "id": "price_size",
+      "min": 14,
+      "max": 40,
+      "step": 1,
+      "unit": "px",
+      "label": "Price Font Size",
+      "default": 24
+    },
+    {
+      "type": "header",
+      "content": "Button Settings"
+    },
+    {
+      "type": "select",
+      "id": "button_alignment",
+      "options": [
+        { "value": "flex-start", "label": "Left" },
+        { "value": "center", "label": "Center" },
+        { "value": "flex-end", "label": "Right" }
+      ],
+      "default": "flex-start",
+      "label": "Button Alignment"
+    },
+    {
+      "type": "color",
+      "id": "button_bg_color",
+      "label": "Button Background",
+      "default": "#000000"
+    },
+    {
+      "type": "color",
+      "id": "button_text_color",
+      "label": "Button Text",
+      "default": "#ffffff"
+    },
+    {
+       "type": "header",
+       "content": "Colors"
+    },
+    {
+      "type": "color",
+      "id": "text_color",
+      "label": "Text Color",
+      "default": "#121212"
+    },
+    {
+      "type": "header",
+      "content": "Section Padding"
+    },
+    {
+      "type": "range",
+      "id": "padding_top",
+      "min": 0,
+      "max": 100,
+      "step": 4,
+      "unit": "px",
+      "label": "Top Padding",
+      "default": 36
+    },
+    {
+      "type": "range",
+      "id": "padding_bottom",
+      "min": 0,
+      "max": 100,
+      "step": 4,
+      "unit": "px",
+      "label": "Bottom Padding",
+      "default": 36
+    }
+  ],
+  "presets": [
+    {
+      "name": "Product Information"
+    }
+  ]
+}
+{% endschema %}

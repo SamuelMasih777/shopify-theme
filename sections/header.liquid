@@ -1,0 +1,290 @@
+{% comment %}
+  Header Section
+  Uses shop.brand for logo and a selected menu for navigation.
+{% endcomment %}
+
+<header class="site-header">
+  <div class="page-width">
+    <div class="header-inner">
+      
+      {%- comment -%} LOGO AREA {%- endcomment -%}
+      <div class="header__logo">
+        <a href="{{ routes.root_url }}" class="header__logo-link">
+          {%- if shop.brand.logo != blank -%}
+            {{ shop.brand.logo | image_url: width: 300 | image_tag: 
+              class: 'header__logo-image',
+              widths: '50, 100, 150, 200, 250, 300, 400, 500',
+              alt: shop.brand.logo.alt | default: shop.name
+            }}
+          {%- else -%}
+            <span class="h2">{{ shop.name }}</span>
+          {%- endif -%}
+        </a>
+      </div>
+
+      {%- comment -%} NAVIGATION AREA {%- endcomment -%}
+      <nav class="header__nav small-hide" role="navigation">
+        <ul class="header__menu list-unstyled">
+          {%- for link in section.settings.menu.links -%}
+            <li class="header__menu-item">
+              <a href="{{ link.url }}" class="header__menu-link list-menu__item link focus-inset{% if link.current %} header__menu-link--active{% endif %}">
+                {{ link.title | escape }}
+              </a>
+              
+              {%- comment -%} Simple dropdown support {%- endcomment -%}
+              {%- if link.links != blank -%}
+                <ul class="header__submenu list-unstyled">
+                  {%- for childlink in link.links -%}
+                    <li>
+                      <a href="{{ childlink.url }}" class="header__submenu-link link list-menu__item focus-inset">
+                        {{ childlink.title | escape }}
+                      </a>
+                    </li>
+                  {%- endfor -%}
+                </ul>
+              {%- endif -%}
+            </li>
+          {%- endfor -%}
+        </ul>
+      </nav>
+
+      {%- comment -%} ICONS AREA {%- endcomment -%}
+      <div class="header__icons">
+        <a href="{{ routes.search_url }}" class="header__icon link focus-inset">
+          <svg aria-hidden="true" focusable="false" role="presentation" class="icon icon-search" viewBox="0 0 20 20" fill="none" xmlns="http://www.w3.org/2000/svg" style="width: 24px; height: 24px;"><path d="M14.5 9A5.5 5.5 0 1 1 3.5 9A5.5 5.5 0 0 1 14.5 9Z" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/><path d="M18.5 18.5L13.5 13.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </a>
+
+        {%- if shop.customer_accounts_enabled -%}
+          <a href="{%- if customer -%}{{ routes.account_url }}{%- else -%}{{ routes.account_login_url }}{%- endif -%}" class="header__icon link focus-inset small-hide">
+            <svg aria-hidden="true" focusable="false" role="presentation" class="icon icon-user" viewBox="0 0 20 20" fill="none" xmlns="http://www.w3.org/2000/svg" style="width: 24px; height: 24px;"><path d="M10 10C12.2091 10 14 8.20914 14 6C14 3.79086 12.2091 2 10 2C7.79086 2 6 3.79086 6 6C6 8.20914 7.79086 10 10 10Z" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/><path d="M3 18C3 14.6863 6.13401 12 10 12C13.866 12 17 14.6863 17 18" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </a>
+        {%- endif -%}
+
+        <a href="{{ routes.cart_url }}" class="header__icon header__icon--cart link focus-inset" id="cart-icon-bubble">
+           <svg aria-hidden="true" focusable="false" role="presentation" class="icon icon-cart" viewBox="0 0 20 20" fill="none" xmlns="http://www.w3.org/2000/svg" style="width: 24px; height: 24px;"><path d="M2.5 2.5H4L6.5 15H17.5L19 4H5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/><circle cx="7" cy="18" r="1" fill="currentColor"/><circle cx="17" cy="18" r="1" fill="currentColor"/></svg>
+          {%- if cart.item_count > 0 -%}
+            <div class="cart-count-bubble">
+              {%- if cart.item_count < 100 -%}
+                <span aria-hidden="true">{{ cart.item_count }}</span>
+              {%- endif -%}
+              <span class="visually-hidden">{{ cart.item_count }}</span>
+            </div>
+          {%- endif -%}
+        </a>
+      </div>
+
+    </div>
+  </div>
+</header>
+
+{% style %}
+  #shopify-section-{{ section.id }} {
+    {% if section.settings.enable_sticky %}
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+    {% endif %}
+  }
+
+  .site-header {
+    background-color: {{ section.settings.bg_color }};
+    color: {{ section.settings.text_color }};
+    padding: {{ section.settings.padding_vertical | default: 20 }}px 0;
+    width: 100%;
+    z-index: 1000;
+    border-bottom: 1px solid rgba(0,0,0,0.05);
+    transition: box-shadow 0.3s ease;
+  }
+
+  .site-header:hover {
+    box-shadow: 0 4px 12px rgba(0,0,0,0.03);
+  }
+
+  .header-inner {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 20px;
+  }
+
+  /* Logo */
+  .header__logo {
+    display: flex;
+    align-items: center;
+  }
+  .header__logo-image {
+    max-width: {{ section.settings.logo_width }}px;
+    height: auto;
+    object-fit: contain;
+  }
+  .header__logo-link {
+    text-decoration: none;
+    color: inherit;
+  }
+
+  /* Navigation */
+  .header__nav {
+    flex: 1;
+  }
+  .header__menu {
+    display: flex;
+    justify-content: center;
+    gap: 32px;
+    margin: 0;
+    padding: 0;
+  }
+  
+  .header__menu-item {
+    position: relative;
+  }
+  
+  .header__menu-link {
+    text-decoration: none;
+    color: inherit;
+    font-size: 1rem;
+    font-weight: 500;
+    padding: 8px 0;
+    position: relative;
+  }
+
+  .header__menu-link::after {
+    content: '';
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    width: 0;
+    height: 2px;
+    background-color: currentColor;
+    transition: width 0.3s ease;
+  }
+
+  .header__menu-link:hover::after,
+  .header__menu-link--active::after {
+    width: 100%;
+  }
+
+  /* Icons */
+  .header__icons {
+    display: flex;
+    align-items: center;
+    gap: 24px;
+    justify-content: flex-end;
+  }
+
+  .header__icon {
+    color: inherit;
+    display: flex;
+    align-items: center;
+    text-decoration: none;
+    transition: opacity 0.2s ease;
+  }
+  
+  .header__icon:hover {
+    opacity: 0.7;
+  }
+
+  .cart-count-bubble {
+    background-color: {{ section.settings.text_color }};
+    color: {{ section.settings.bg_color }};
+    font-size: 0.75rem;
+    font-weight: 600;
+    border-radius: 50%;
+    width: 20px;
+    height: 20px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    position: absolute;
+    top: -4px;
+    right: -8px;
+    line-height: 1;
+  }
+  .header__icon--cart {
+    position: relative;
+  }
+
+  @media screen and (max-width: 749px) {
+    .small-hide {
+      display: none;
+    }
+    .header-inner {
+      justify-content: space-between;
+    }
+  }
+  
+  /* Utilities */
+  .visually-hidden {
+    position: absolute !important;
+    overflow: hidden;
+    width: 1px;
+    height: 1px;
+    margin: -1px;
+    padding: 0;
+    border: 0;
+    clip: rect(0 0 0 0);
+    word-wrap: normal !important;
+  }
+  .list-unstyled { list-style: none; margin: 0; padding: 0; }
+  .page-width { max-width: 1400px; margin: 0 auto; padding: 0 2rem; }
+{% endstyle %}
+
+{% schema %}
+{
+  "name": "Header",
+  "settings": [
+    {
+      "type": "link_list",
+      "id": "menu",
+      "label": "Menu",
+      "default": "main-menu"
+    },
+    {
+      "type": "color",
+      "id": "bg_color",
+      "label": "Background Color",
+      "default": "#ffffff"
+    },
+    {
+      "type": "color",
+      "id": "text_color",
+      "label": "Text Color",
+      "default": "#121212"
+    },
+    {
+      "type": "range",
+      "id": "logo_width",
+      "min": 50,
+      "max": 300,
+      "step": 10,
+      "default": 120,
+      "unit": "px",
+      "label": "Logo Width"
+    },
+    {
+      "type": "header",
+      "content": "Layout"
+    },
+    {
+       "type": "range",
+       "id": "padding_vertical",
+       "min": 0,
+       "max": 60,
+       "step": 2,
+       "unit": "px",
+       "label": "Vertical Padding",
+       "default": 20
+    },
+    {
+       "type": "checkbox",
+       "id": "enable_sticky",
+       "label": "Enable Sticky Header",
+       "default": true
+    }
+  ],
+  "presets": [
+    {
+      "name": "Header"
+    }
+  ]
+}
+{% endschema %}

@@ -1,0 +1,681 @@
+<div class="footer-wrapper">
+  {%- if section.settings.newsletter_enable -%}
+    <div class="footer-newsletter-section">
+      <div class="page-width">
+        <div class="footer__newsletter {% if section.settings.newsletter_layout == 'text_first' %}footer__newsletter--reversed{% endif %}">
+          {%- if section.settings.newsletter_image != blank -%}
+            <div class="footer__newsletter-image-wrapper">
+              {{ section.settings.newsletter_image | image_url: width: 600 | image_tag: class: 'footer__newsletter-image', loading: 'lazy' }}
+            </div>
+          {%- endif -%}
+          
+          <div class="footer__newsletter-content">
+            {%- if section.settings.newsletter_heading != blank -%}
+              <h2 class="footer__newsletter-heading">{{ section.settings.newsletter_heading | escape }}</h2>
+            {%- endif -%}
+            {%- if section.settings.newsletter_text != blank -%}
+              <div class="footer__newsletter-text rte">{{ section.settings.newsletter_text }}</div>
+            {%- endif -%}
+
+            {%- form 'customer', id: 'FooterNewsletter', class: 'footer__newsletter-form' -%}
+              <input type="hidden" name="contact[tags]" value="newsletter">
+              <div class="newsletter-form__field-wrapper">
+                <div class="field">
+                  <input
+                    id="NewsletterForm--{{ section.id }}"
+                    type="email"
+                    name="contact[email]"
+                    class="field__input"
+                    value="{{ form.email }}"
+                    aria-required="true"
+                    autocorrect="off"
+                    autocapitalize="off"
+                    autocomplete="email"
+                    {% if form.errors %}
+                      autofocus
+                      aria-invalid="true"
+                      aria-describedby="Newsletter-error--{{ section.id }}"
+                    {% elsif form.posted_successfully? %}
+                      aria-describedby="Newsletter-success--{{ section.id }}"
+                    {% endif %}
+                    placeholder="Email address"
+                    required
+                  >
+                  <button type="submit" class="newsletter-form__button field__button" name="commit" id="Subscribe" aria-label="Subscribe">
+                     <svg viewBox="0 0 14 10" fill="none" aria-hidden="true" focusable="false" role="presentation" class="icon icon-arrow" xmlns="http://www.w3.org/2000/svg">
+                      <path fill-rule="evenodd" clip-rule="evenodd" d="M8.537.808a.5.5 0 01.817-.162l4 4a.5.5 0 010 .708l-4 4a.5.5 0 11-.708-.708L11.793 5.5H1a.5.5 0 010-1h10.793L8.646 1.354a.5.5 0 01-.109-.546z" fill="currentColor"/>
+                    </svg>
+                  </button>
+                </div>
+                {%- if form.errors -%}
+                  <small class="newsletter-form__message form__message" id="Newsletter-error--{{ section.id }}">
+                     <svg aria-hidden="true" focusable="false" role="presentation" class="icon icon-error" viewBox="0 0 13 13">
+                      <circle cx="6.5" cy="6.50049" r="5.5" stroke="white" stroke-width="2"/>
+                      <circle cx="6.5" cy="6.5" r="5.5" fill="#EB001B" stroke="#EB001B" stroke-width="0.7"/>
+                      <path d="M5.87413 3.52832L5.97439 7.57216H7.02713L7.12739 3.52832H5.87413ZM6.50076 9.66091C6.88091 9.66091 7.18169 9.37267 7.18169 9.00504C7.18169 8.63742 6.88091 8.34917 6.50076 8.34917C6.12061 8.34917 5.81982 8.63742 5.81982 9.00504C5.81982 9.37267 6.12061 9.66091 6.50076 9.66091Z" fill="white"/>
+                      <path d="M5.87413 3.17832H5.51535L5.52424 3.537L5.6245 7.58083L5.63296 7.92216H5.97439H7.02713H7.36856L7.37702 7.58083L7.47728 3.537L7.48617 3.17832H7.12739H5.87413ZM6.50076 10.0109C7.06121 10.0109 7.5317 9.57872 7.5317 9.00504C7.5317 8.43137 7.06121 7.99918 6.50076 7.99918C5.94031 7.99918 5.46982 8.43137 5.46982 9.00504C5.46982 9.57872 5.94031 10.0109 6.50076 10.0109Z" fill="white" stroke="#EB001B" stroke-width="0.7"/>
+                    </svg>
+                    {{ form.errors.translated_fields['email'] | capitalize }} {{ form.errors.messages['email'] }}
+                  </small>
+                {%- endif -%}
+              </div>
+              {%- if form.posted_successfully? -%}
+                <h3 class="newsletter-form__message newsletter-form__message--success form__message" id="Newsletter-success--{{ section.id }}" tabindex="-1" autofocus>
+                  <svg aria-hidden="true" focusable="false" role="presentation" class="icon icon-success" viewBox="0 0 13 13">
+                    <path d="M6.5 12.35C9.73087 12.35 12.35 9.73087 12.35 6.5C12.35 3.26913 9.73087 0.65 6.5 0.65C3.26913 0.65 0.65 3.26913 0.65 6.5C0.65 9.73087 3.26913 12.35 6.5 12.35Z" fill="#4285F4" stroke="white" stroke-width="0.7"/>
+                    <path d="M5.53271 8.66357L9.25213 4.68197" stroke="white"/>
+                    <path d="M4.10645 6.7688L6.13766 8.62553" stroke="white"/>
+                  </svg>
+                  Thanks for subscribing!
+                </h3>
+              {%- endif -%}
+            {%- endform -%}
+          </div>
+        </div>
+      </div>
+    </div>
+  {%- endif -%}
+
+  <div class="site-footer">
+    <div class="page-width">
+      <div class="footer__content">
+      
+
+      {%- comment -%} Left Side: Columns {%- endcomment -%}
+      <div class="footer__blocks">
+        {%- for block in section.blocks -%}
+          {%- if block.type == 'link_column' -%}
+            <div class="footer__block" {{ block.shopify_attributes }}>
+              {%- if block.settings.heading != blank -%}
+                <h2 class="footer__heading">{{ block.settings.heading | escape }}</h2>
+              {%- endif -%}
+
+              {%- if block.settings.menu != blank -%}
+                <ul class="footer__list list-unstyled">
+                  {%- for link in linklists[block.settings.menu].links -%}
+                    <li>
+                      <a href="{{ link.url }}" class="footer__link link link--text list-menu__item list-menu__item--link">
+                        {{ link.title }}
+                      </a>
+                    </li>
+                  {%- endfor -%}
+                </ul>
+              {%- endif -%}
+            </div>
+          {%- endif -%}
+        {%- endfor -%}
+      </div>
+
+      {%- comment -%} Right Side: Socials {%- endcomment -%}
+      <div class="footer__socials">
+        <h2 class="footer__heading">{{ section.settings.social_heading | escape }}</h2>
+        <ul class="footer__list-social list-unstyled" role="list">
+          {%- if section.settings.social_instagram_link != blank -%}
+            <li class="list-social__item">
+              <a href="{{ section.settings.social_instagram_link }}" class="link list-social__link">
+                <svg aria-hidden="true" focusable="false" role="presentation" class="icon icon-instagram" viewBox="0 0 16 16" fill="currentColor"><path d="M8 0C5.83 0 5.56.01 4.7.05c-2.48.11-3.8 1.43-3.9 3.9C.75 4.84.75 6.09.75 8s0 3.16.05 4.02c.11 2.48 1.43 3.8 3.9 3.9c.86.04 2.11.04 4.02.04h.01c1.91 0 3.17 0 4.02-.04c2.48-.11 3.8-1.43 3.9-3.9c.04-.86.04-2.11.04-4.02s0-3.16-.04-4.02c-.11-2.48-1.43-3.8-3.9-3.9C11.16.01 10.89 0 8 0zm0 1.44c1.88 0 3.13 0 3.97.04c1.69.08 2.32.7 2.4 2.4c.04.85.04 2.1.04 3.97s0 3.12-.04 3.97c-.08 1.7-.71 2.32-2.4 2.4c-.85.04-2.1.04-3.97.04s-3.13 0-3.97-.04c-1.69-.08-2.32-.71-2.4-2.4c-.04-.85-.04-2.1-.04-3.97s0-3.12.04-3.97c.08-1.7.71-2.32 2.4-2.4c.84-.04 2.09-.04 3.97-.04zM8 3.89a4.11 4.11 0 1 0 0 8.22a4.11 4.11 0 0 0 0-8.22zm0 1.44a2.67 2.67 0 1 1 0 5.34a2.67 2.67 0 0 1 0-5.34zm5.23-2.61a.96.96 0 1 1-1.92 0a.96.96 0 0 1 1.92 0z"/></svg>
+                <span class="visually-hidden">Instagram</span>
+              </a>
+            </li>
+          {%- endif -%}
+          {%- if section.settings.social_twitter_link != blank -%}
+            <li class="list-social__item">
+              <a href="{{ section.settings.social_twitter_link }}" class="link list-social__link">
+                <svg aria-hidden="true" focusable="false" role="presentation" class="icon icon-twitter" viewBox="0 0 16 16" fill="currentColor"><path d="M16 3.038c-.59.26-1.22.437-1.885.517.677-.407 1.198-1.05 1.443-1.816-.637.37-1.337.64-2.09.79-.6-.64-1.454-1.04-2.396-1.04-1.812 0-3.282 1.47-3.282 3.28 0 .26.03.51.085.75-2.728-.13-5.147-1.44-6.766-3.42C.83 2.58.67 3.14.67 3.75c0 1.14.58 2.15 1.46 2.73-.537-.017-1.045-.165-1.487-.41v.04c0 1.59 1.13 2.918 2.633 3.22-.276.074-.566.114-.865.114-.21 0-.41-.02-.61-.058.42 1.304 1.63 2.253 3.07 2.28-1.12.88-2.54 1.404-4.07 1.404-.26 0-.52-.015-.78-.045 1.46.93 3.18 1.474 5.04 1.474 6.04 0 9.34-5 9.34-9.33 0-.14 0-.28-.01-.42.64-.46 1.2-1.04 1.64-1.7z"/></svg>
+                <span class="visually-hidden">Twitter</span>
+              </a>
+            </li>
+          {%- endif -%}
+          {%- if section.settings.social_youtube_link != blank -%}
+            <li class="list-social__item">
+              <a href="{{ section.settings.social_youtube_link }}" class="link list-social__link">
+                <svg aria-hidden="true" focusable="false" role="presentation" class="icon icon-youtube" viewBox="0 0 16 16" fill="currentColor"><path d="M15.8,4.8c-0.2-1.3-0.8-2.2-2.2-2.4C11.4,2,8,2,8,2S4.6,2,2.4,2.4C1,2.6,0.3,3.5,0.2,4.8C0,6.1,0,8,0,8s0,1.9,0.2,3.2c0.2,1.3,0.8,2.2,2.2,2.4C4.6,14,8,14,8,14s3.4,0,5.6-0.4c1.4-0.3,2-1.1,2.2-2.4C16,9.9,16,8,16,8S16,6.1,15.8,4.8z M6,11V5l5,3L6,11z"/></svg>
+                <span class="visually-hidden">YouTube</span>
+              </a>
+            </li>
+          {%- endif -%}
+          {%- if section.settings.social_tiktok_link != blank -%}
+            <li class="list-social__item">
+              <a href="{{ section.settings.social_tiktok_link }}" class="link list-social__link">
+                <svg aria-hidden="true" focusable="false" role="presentation" class="icon icon-tiktok" viewBox="0 0 16 16" fill="currentColor"><path d="M9 0h1.98c.144.715.54 1.617 1.235 2.512C12.895 3.389 13.797 4 15 4v2c-1.753 0-3.07-.814-4-1.829V11a5 5 0 1 1-5-5v2a3 3 0 1 0 3 3V0Z"/></svg>
+                <span class="visually-hidden">TikTok</span>
+              </a>
+            </li>
+          {%- endif -%}
+          {%- for block in section.blocks -%}
+            {%- if block.type == 'social_link' -%}
+              <li class="list-social__item" {{ block.shopify_attributes }}>
+                <a href="{{ block.settings.link }}" class="link list-social__link">
+                  {%- if block.settings.icon != blank -%}
+                    {{ block.settings.icon }}
+                  {%- else -%}
+                    <span class="visually-hidden">{{ block.settings.label }}</span>
+                  {%- endif -%}
+                  <span class="visually-hidden">{{ block.settings.label }}</span>
+                </a>
+              </li>
+            {%- endif -%}
+          {%- endfor -%}
+        </ul>
+      </div>
+
+    </div>
+
+    <div class="footer__copyright">
+      <div class="footer__copyright-content">
+        &copy; {{ 'now' | date: "%Y" }}, {{ shop.name | link_to: routes.root_url }}. Made by Samuel.
+      </div>
+    </div>
+  </div>
+</div>
+
+{% style %}
+  .site-footer {
+    background-color: {{ section.settings.bg_color }};
+    color: {{ section.settings.text_color }};
+    padding-top: 60px;
+    padding-bottom: 30px;
+  }
+  
+  .footer-newsletter-section {
+    background-color: {{ section.settings.newsletter_bg }};
+    padding: {{ section.settings.newsletter_padding }}px 0;
+  }
+
+  .footer__content {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 40px;
+    justify-content: space-between;
+    margin-bottom: 60px;
+  }
+
+  .footer__blocks {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 40px;
+    flex: 2;
+  }
+  
+  .footer__block {
+    min-width: 150px;
+  }
+
+  .footer__heading {
+    font-size: {{ section.settings.heading_size }}px;
+    font-weight: 600;
+    margin-bottom: 20px;
+    color: {{ section.settings.text_color }};
+  }
+
+  .footer__list {
+    margin: 0;
+    padding: 0;
+  }
+  
+  .footer__link {
+    display: block;
+    padding: 6px 0;
+    text-decoration: none;
+    color: {{ section.settings.text_color }};
+    opacity: 0.8;
+    transition: opacity 0.2s;
+    font-size: {{ section.settings.text_size }}px;
+  }
+  
+  .footer__link:hover {
+    opacity: 1;
+    text-decoration: underline;
+  }
+  
+  .footer__socials {
+    flex: 1;
+    min-width: 200px;
+    text-align: left;
+  }
+  
+  @media screen and (min-width: 750px) {
+    .footer__socials {
+      text-align: right;
+    }
+  }
+
+  .footer__list-social {
+    display: flex;
+    gap: 15px;
+    flex-wrap: wrap;
+    align-items: center;
+  }
+
+  @media screen and (min-width: 750px) {
+    .footer__list-social {
+      justify-content: flex-end;
+    }
+  }
+
+  .list-social__link {
+    color: inherit;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+  
+  .list-social__link svg {
+    width: 20px;
+    height: 20px;
+    fill: currentColor;
+  }
+  
+  .list-social__link:hover {
+    opacity: 0.7;
+  }
+
+  .footer__copyright {
+    border-top: 1px solid rgba(255,255,255,0.1);
+    padding-top: 20px;
+    font-size: 0.6em;
+    opacity: 0.8;
+  }
+  
+  .footer__copyright-content a {
+    color: inherit;
+    text-decoration: none;
+  }
+
+  @media screen and (max-width: 749px) {
+    .footer__content {
+      flex-direction: column;
+      gap: 30px;
+    }
+    .footer__blocks {
+      flex-direction: column;
+      gap: 30px;
+    }
+  }
+
+  /* Newsletter Styles */
+  .footer__newsletter {
+    display: flex;
+    align-items: center;
+    gap: 40px;
+    /* remove margin/bg from here now */
+  }
+
+  .footer__newsletter--reversed {
+    flex-direction: row-reverse;
+  }
+
+  .footer__newsletter-image-wrapper {
+    flex: 0 0 auto;
+  }
+
+  .footer__newsletter-image {
+    width: {{ section.settings.newsletter_image_width }}px;
+    height: {{ section.settings.newsletter_image_height }}px;
+    max-width: 100%;
+    border-radius: 4px;
+    object-fit: cover;
+  }
+
+  .footer__newsletter-content {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+  }
+
+  .footer__newsletter-heading {
+    font-size: 24px;
+    font-weight: 600;
+    margin-bottom: 10px;
+    color: {{ section.settings.newsletter_text_color }};
+  }
+
+  .footer__newsletter-text {
+    margin-bottom: 20px;
+    color: {{ section.settings.newsletter_text_color }};
+    opacity: 0.9;
+  }
+
+  .footer__newsletter-form {
+    max-width: 400px;
+  }
+
+  .newsletter-form__field-wrapper .field {
+    display: flex;
+  }
+
+  .newsletter-form__field-wrapper .field__input {
+    flex: 1;
+    padding: 10px 15px;
+    border: 1px solid rgba(255,255,255,0.2);
+    /* Auto-detect border color contrast or make configurable? 
+       For now, using a smart default based on expected text color */
+    border-color: {{ section.settings.newsletter_text_color | color_modify: 'alpha', 0.2 }};
+    background: transparent;
+    color: {{ section.settings.newsletter_text_color }};
+    border-radius: 4px 0 0 4px;
+  }
+  
+  .newsletter-form__field-wrapper .field__input:focus {
+    outline: none;
+    border-color: {{ section.settings.newsletter_text_color | color_modify: 'alpha', 0.5 }};
+  }
+  
+  .newsletter-form__field-wrapper .field__input::placeholder {
+     color: {{ section.settings.newsletter_text_color | color_modify: 'alpha', 0.6 }};
+  }
+
+  .newsletter-form__button {
+    background: {{ section.settings.newsletter_text_color }};
+    color: {{ section.settings.newsletter_bg }}; /* Invert colors for button */
+    border: none;
+    padding: 0 20px;
+    border-radius: 0 4px 4px 0;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+  
+  .newsletter-form__button:hover {
+     opacity: 0.9;
+  }
+
+  .newsletter-form__button .icon {
+    width: 1.5rem;
+  }
+
+  .newsletter-form__message {
+    display: flex;
+    align-items: center;
+     margin-top: 10px;
+     font-size: 0.9em;
+  }
+  
+  .newsletter-form__message .icon {
+    width: 1.5rem;
+    margin-right: 0.5rem;
+  }
+
+  @media screen and (max-width: 749px) {
+    .footer__newsletter {
+      flex-direction: column;
+      text-align: center;
+      padding: 20px;
+    }
+    
+    .footer__newsletter--reversed {
+       flex-direction: column; /* Stack image on top usually looks best on mobile, or stick to column-reverse if strictly desired */
+    }
+
+    .footer__newsletter-form {
+      margin: 0 auto;
+      width: 100%;
+    }
+    
+    .footer__newsletter-image {
+       width: 100%;
+       max-width: 300px;
+    }
+  }
+{% endstyle %}
+
+{% schema %}
+{
+  "name": "Footer",
+  "settings": [
+    {
+      "type": "header",
+      "content": "Newsletter"
+    },
+    {
+      "type": "checkbox",
+      "id": "newsletter_enable",
+      "default": true,
+      "label": "Enable Newsletter"
+    },
+    {
+      "type": "range",
+      "id": "newsletter_padding",
+      "min": 2,
+      "max": 120,
+      "step": 2,
+      "unit": "px",
+      "label": "Section Padding (Height)",
+      "default": 60
+    },
+    {
+      "type": "color",
+      "id": "newsletter_bg",
+      "label": "Newsletter Background",
+      "default": "#2C2D2E"
+    },
+    {
+      "type": "color",
+      "id": "newsletter_text_color",
+      "label": "Newsletter Text",
+      "default": "#ffffff"
+    },
+    {
+       "type": "text",
+       "id": "newsletter_heading",
+       "default": "Join our newsletter for updates",
+       "label": "Heading"
+    },
+    {
+       "type": "range",
+       "id": "newsletter_image_height",
+       "min": 100,
+       "max": 500,
+       "step": 10,
+       "unit": "px",
+       "label": "Image Height",
+       "default": 300
+    },
+    {
+       "type": "image_picker",
+       "id": "newsletter_image",
+       "label": "Image"
+    },
+    {
+      "type": "header",
+      "content": "Footer Settings"
+    },
+    {
+      "type": "select",
+      "id": "newsletter_layout",
+      "options": [
+        {
+          "value": "image_first",
+          "label": "Image Left"
+        },
+        {
+          "value": "text_first",
+          "label": "Form Left"
+        }
+      ],
+      "default": "text_first",
+      "label": "Layout"
+    },
+     {
+      "type": "range",
+      "id": "newsletter_image_width",
+      "min": 200,
+      "max": 600,
+      "step": 10,
+      "unit": "px",
+      "label": "Image Width",
+      "default": 300
+    },
+    {
+      "type": "richtext",
+      "id": "newsletter_text",
+      "label": "Subtext"
+    },
+    {
+      "type": "header",
+      "content": "Colors"
+    },
+    {
+      "type": "color",
+      "id": "bg_color",
+      "label": "Background Color",
+      "default": "#121212"
+    },
+    {
+      "type": "color",
+      "id": "text_color",
+      "label": "Text Color",
+      "default": "#ffffff"
+    },
+    {
+       "type": "header",
+       "content": "Typography"
+    },
+    {
+      "type": "range",
+      "id": "heading_size",
+      "min": 14,
+      "max": 30,
+      "step": 1,
+      "unit": "px",
+      "label": "Heading Size",
+      "default": 16
+    },
+    {
+      "type": "range",
+      "id": "text_size",
+      "min": 12,
+      "max": 20,
+      "step": 1,
+      "unit": "px",
+      "label": "Link Size",
+      "default": 14
+    },
+    {
+      "type": "header",
+      "content": "Social Media"
+    },
+    {
+      "type": "text",
+      "id": "social_heading",
+      "label": "Heading",
+      "default": "Stay Connected"
+    },
+    {
+      "type": "url",
+      "id": "social_instagram_link",
+      "label": "Instagram Link"
+    },
+    {
+      "type": "url",
+      "id": "social_twitter_link",
+      "label": "Twitter/X Link"
+    },
+    {
+      "type": "url",
+      "id": "social_youtube_link",
+      "label": "YouTube Link"
+    },
+    {
+      "type": "url",
+      "id": "social_tiktok_link",
+      "label": "TikTok Link"
+    }
+  ],
+  "blocks": [
+    {
+      "type": "link_column",
+      "name": "Menu",
+      "settings": [
+        {
+          "type": "text",
+          "id": "heading",
+          "default": "Quick Links",
+          "label": "Heading"
+        },
+        {
+          "type": "link_list",
+          "id": "menu",
+          "default": "footer",
+          "label": "Menu"
+        }
+      ]
+    },
+    {
+      "type": "social_link",
+      "name": "Social Link",
+      "settings": [
+        {
+          "type": "text",
+          "id": "label",
+          "label": "Label",
+          "default": "Social Link",
+          "info": "Used for accessibility."
+        },
+        {
+          "type": "url",
+          "id": "link",
+          "label": "Link"
+        },
+        {
+          "type": "html",
+          "id": "icon",
+          "label": "SVG Icon",
+          "info": "Paste the SVG code for the icon here."
+        }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "Footer",
+      "blocks": [
+         {
+          "type": "link_column",
+          "settings": {
+            "heading": "Shop"
+          }
+        },
+        {
+          "type": "link_column",
+          "settings": {
+            "heading": "Help"
+          }
+        },
+        {
+          "type": "link_column",
+          "settings": {
+             "heading": "About"
+          }
+        },
+        {
+          "type": "social_link",
+          "settings": {
+            "label": "Facebook",
+            "link": "https://facebook.com",
+            "icon": "<svg aria-hidden='true' focusable='false' role='presentation' class='icon icon-facebook' viewBox='0 0 16 16'><path d='M8 0C3.58 0 0 3.58 0 8c0 4.42 3.58 8 8 8c1.1 0 2.13-.22 3.07-.61V9.75H9.13V8h1.94V6.52c0-1.92 1.17-2.98 2.89-2.98c.83 0 1.69.06 1.69.06v1.88h-.95c-.95 0-1.25.59-1.25 1.2v1.32h2.2l-.35 1.75h-1.85v5.33c2.72-1.35 4.6-4.14 4.6-7.38c0-4.42-3.58-8-8-8z'/></svg>"
+          }
+        },
+        {
+          "type": "social_link",
+          "settings": {
+            "label": "Instagram",
+            "link": "https://instagram.com",
+            "icon": "<svg aria-hidden='true' focusable='false' role='presentation' class='icon icon-instagram' viewBox='0 0 16 16'><path d='M8 0C5.83 0 5.56.01 4.7.05c-2.48.11-3.8 1.43-3.9 3.9C.75 4.84.75 6.09.75 8s0 3.16.05 4.02c.11 2.48 1.43 3.8 3.9 3.9c.86.04 2.11.04 4.02.04h.01c1.91 0 3.17 0 4.02-.04c2.48-.11 3.8-1.43 3.9-3.9c.04-.86.04-2.11.04-4.02s0-3.16-.04-4.02c-.11-2.48-1.43-3.8-3.9-3.9C11.16.01 10.89 0 8 0zm0 1.44c1.88 0 3.13 0 3.97.04c1.69.08 2.32.7 2.4 2.4c.04.85.04 2.1.04 3.97s0 3.12-.04 3.97c-.08 1.7-.71 2.32-2.4 2.4c-.85.04-2.1.04-3.97.04s-3.13 0-3.97-.04c-1.69-.08-2.32-.71-2.4-2.4c-.04-.85-.04-2.1-.04-3.97s0-3.12.04-3.97c.08-1.7.71-2.32 2.4-2.4c.84-.04 2.09-.04 3.97-.04zM8 3.89a4.11 4.11 0 1 0 0 8.22a4.11 4.11 0 0 0 0-8.22zm0 1.44a2.67 2.67 0 1 1 0 5.34a2.67 2.67 0 0 1 0-5.34zm5.23-2.61a.96.96 0 1 1-1.92 0a.96.96 0 0 1 1.92 0z'/></svg>"
+          }
+        },
+        {
+          "type": "social_link",
+          "settings": {
+            "label": "Twitter",
+            "link": "https://twitter.com",
+            "icon": "<svg aria-hidden='true' focusable='false' role='presentation' class='icon icon-twitter' viewBox='0 0 16 16'><path d='M16 3.038c-.59.26-1.22.437-1.885.517.677-.407 1.198-1.05 1.443-1.816-.637.37-1.337.64-2.09.79-.6-.64-1.454-1.04-2.396-1.04-1.812 0-3.282 1.47-3.282 3.28 0 .26.03.51.085.75-2.728-.13-5.147-1.44-6.766-3.42C.83 2.58.67 3.14.67 3.75c0 1.14.58 2.15 1.46 2.73-.537-.017-1.045-.165-1.487-.41v.04c0 1.59 1.13 2.918 2.633 3.22-.276.074-.566.114-.865.114-.21 0-.41-.02-.61-.058.42 1.304 1.63 2.253 3.07 2.28-1.12.88-2.54 1.404-4.07 1.404-.26 0-.52-.015-.78-.045 1.46.93 3.18 1.474 5.04 1.474 6.04 0 9.34-5 9.34-9.33 0-.14 0-.28-.01-.42.64-.46 1.2-1.04 1.64-1.7z'/></svg>"
+          }
+        }
+      ]
+    }
+  ]
+}
+{% endschema %}

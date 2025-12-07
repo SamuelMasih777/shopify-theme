@@ -1,0 +1,410 @@
+{%- style -%}
+  .section-{{ section.id }}-padding {
+    padding-top: {{ section.settings.padding_top | times: 0.75 | round: 0 }}px;
+    padding-bottom: {{ section.settings.padding_bottom | times: 0.75 | round: 0 }}px;
+  }
+
+  @media screen and (min-width: 750px) {
+    .section-{{ section.id }}-padding {
+      padding-top: {{ section.settings.padding_top }}px;
+      padding-bottom: {{ section.settings.padding_bottom }}px;
+    }
+  }
+
+  .hero-{{ section.id }} {
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: {{ section.settings.text_alignment }};
+    min-height: {{ section.settings.section_height }}vh;
+    overflow: hidden;
+    color: {{ section.settings.text_color }};
+  }
+
+  .hero__bg {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    z-index: 0;
+  }
+
+  .hero__bg-image {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center;
+  }
+
+  .hero__overlay {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-color: rgba(0, 0, 0, {{ section.settings.overlay_opacity | divided_by: 100.0 }});
+    z-index: 1;
+  }
+
+  .hero__content {
+    position: relative;
+    z-index: 2;
+    max-width: 600px;
+    padding: 2rem;
+    margin: 0 4rem;
+    text-align: {{ section.settings.text_alignment_mobile }};
+    opacity: 0;
+    transform: translateY(20px);
+    animation: fadeInUp 0.8s ease-out forwards;
+  }
+  
+  @media screen and (min-width: 750px) {
+    .hero__content {
+       text-align: {{ section.settings.text_alignment }};
+    }
+    .hero-{{ section.id }} {
+      justify-content: {% if section.settings.text_alignment == 'left' %}flex-start{% elsif section.settings.text_alignment == 'right' %}flex-end{% else %}center{% endif %};
+    }
+  }
+
+  .hero__heading {
+    margin: 0 0 1rem;
+    font-size: {{ section.settings.heading_size }}rem;
+    line-height: 1.2;
+    font-weight: 700;
+    color: currentColor;
+    letter-spacing: -0.02em;
+  }
+
+  .hero__subheading {
+    margin: 0 0 2rem;
+    font-size: {{ section.settings.subheading_size }}rem;
+    line-height: 1.5;
+    opacity: 0.9;
+    color: currentColor;
+  }
+
+  .hero__buttons {
+    display: flex;
+    gap: 1rem;
+    flex-wrap: wrap;
+    justify-content: {% if section.settings.text_alignment_mobile == 'center' %}center{% else %}flex-start{% endif %};
+  }
+
+  @media screen and (min-width: 750px) {
+     .hero__buttons {
+        justify-content: {% if section.settings.text_alignment == 'center' %}center{% elsif section.settings.text_alignment == 'right' %}flex-end{% else %}flex-start{% endif %};
+     }
+  }
+
+  .hero__btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: 1rem 2rem;
+    font-size: 1rem;
+    font-weight: 600;
+    text-decoration: none;
+    border-radius: 50px;
+    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    cursor: pointer;
+    border: 2px solid transparent;
+  }
+
+  .hero__btn--primary {
+    background-color: {% if section.settings.button_transparent %}transparent{% else %}{{ section.settings.button_bg_color }}{% endif %};
+    color: {{ section.settings.button_text_color }};
+    box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+    {% if section.settings.button_transparent %}
+    border: 2px solid {{ section.settings.button_text_color }};
+    box-shadow: none;
+    {% else %}
+    border: 2px solid transparent;
+    {% endif %}
+  }
+
+  .hero__btn--primary:hover {
+    transform: translateY(-2px);
+    {% if section.settings.button_transparent %}
+    background-color: {{ section.settings.button_text_color }};
+    color: #fff; /* Invert for visibility on hover */
+    {% else %}
+    box-shadow: 0 8px 25px rgba(0,0,0,0.15);
+    filter: brightness(110%);
+    {% endif %}
+  }
+  .hero__btn--secondary {
+    background-color: transparent;
+    color: {{ section.settings.text_color }};
+    border-color: currentColor;
+    backdrop-filter: blur(5px);
+  }
+
+  .hero__btn--secondary:hover {
+    background-color: {{ section.settings.text_color }};
+    color: {{ section.settings.button_bg_color_inverse | default: '#000' }};
+    transform: translateY(-2px);
+  }
+
+  @keyframes fadeInUp {
+    to {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+
+  @media screen and (max-width: 749px) {
+    .hero__content {
+      margin: 0 1rem;
+    }
+    .hero__heading {
+      font-size: {{ section.settings.heading_size | times: 0.7 }}rem;
+    }
+  }
+{%- endstyle -%}
+
+<div class="hero-{{ section.id }} section-{{ section.id }}-padding">
+  <div class="hero__bg">
+    {%- if section.settings.image != blank -%}
+      {{ section.settings.image | image_url: width: 3840 | image_tag:
+        loading: 'eager',
+        width: section.settings.image.width,
+        height: section.settings.image.height,
+        class: 'hero__bg-image',
+        sizes: '100vw',
+        widths: '375, 550, 750, 1100, 1500, 1780, 2000, 3000, 3840'
+      }}
+    {%- else -%}
+      {{ 'lifestyle-2' | placeholder_svg_tag: 'hero__bg-image placeholder-svg' }}
+    {%- endif -%}
+  </div>
+
+  <div class="hero__overlay"></div>
+
+  <div class="hero__content">
+    {%- if section.settings.heading != blank -%}
+      <h2 class="hero__heading">
+        {{ section.settings.heading | escape }}
+      </h2>
+    {%- endif -%}
+
+    {%- if section.settings.text != blank -%}
+      <div class="hero__subheading">
+        {{ section.settings.text }}
+      </div>
+    {%- endif -%}
+
+    <div class="hero__buttons">
+      {%- if section.settings.button_label_1 != blank -%}
+        <a {% if section.settings.button_link_1 == blank %} role="link" aria-disabled="true"{% else %} href="{{ section.settings.button_link_1 }}"{% endif %} class="hero__btn hero__btn--primary">
+          {{ section.settings.button_label_1 | escape }}
+        </a>
+      {%- endif -%}
+
+      {%- if section.settings.button_label_2 != blank -%}
+        <a {% if section.settings.button_link_2 == blank %} role="link" aria-disabled="true"{% else %} href="{{ section.settings.button_link_2 }}"{% endif %} class="hero__btn hero__btn--secondary">
+          {{ section.settings.button_label_2 | escape }}
+        </a>
+      {%- endif -%}
+    </div>
+  </div>
+</div>
+
+{% schema %}
+{
+  "name": "Hero Banner",
+  "tag": "section",
+  "class": "section",
+  "settings": [
+    {
+      "type": "image_picker",
+      "id": "image",
+      "label": "Background Image"
+    },
+    {
+      "type": "range",
+      "id": "overlay_opacity",
+      "min": 0,
+      "max": 90,
+      "step": 10,
+      "unit": "%",
+      "label": "Overlay Opacity",
+      "default": 30
+    },
+    {
+      "type": "range",
+      "id": "section_height",
+      "min": 40,
+      "max": 100,
+      "step": 5,
+      "unit": "vh",
+      "label": "Section Height",
+      "default": 80
+    },
+    {
+      "type": "header",
+      "content": "Content"
+    },
+    {
+      "type": "text",
+      "id": "heading",
+      "default": "Elevate Your Style",
+      "label": "Heading"
+    },
+    {
+      "type": "range",
+      "id": "heading_size",
+      "min": 2,
+      "max": 6,
+      "step": 0.1,
+      "unit": "rem",
+      "label": "Heading Size",
+      "default": 4
+    },
+    {
+      "type": "richtext",
+      "id": "text",
+      "default": "<p>Discover our latest collection designed for the modern individual.</p>",
+      "label": "Subheading"
+    },
+    {
+      "type": "range",
+      "id": "subheading_size",
+      "min": 1,
+      "max": 2.5,
+      "step": 0.1,
+      "unit": "rem",
+      "label": "Subheading Size",
+      "default": 1.2
+    },
+    {
+        "type": "select",
+        "id": "text_alignment",
+        "options": [
+          {
+            "value": "left",
+            "label": "Left"
+          },
+          {
+            "value": "center",
+            "label": "Center"
+          },
+          {
+            "value": "right",
+            "label": "Right"
+          }
+        ],
+        "default": "left",
+        "label": "Desktop Alignment"
+      },
+      {
+        "type": "select",
+        "id": "text_alignment_mobile",
+        "options": [
+          {
+            "value": "left",
+            "label": "Left"
+          },
+          {
+            "value": "center",
+            "label": "Center"
+          }
+        ],
+        "default": "center",
+        "label": "Mobile Alignment"
+      },
+    {
+      "type": "header",
+      "content": "Buttons"
+    },
+    {
+      "type": "text",
+      "id": "button_label_1",
+      "default": "Shop Now",
+      "label": "Button 1 Label"
+    },
+    {
+      "type": "url",
+      "id": "button_link_1",
+      "label": "Button 1 Link"
+    },
+    {
+      "type": "text",
+      "id": "button_label_2",
+      "default": "Learn More",
+      "label": "Button 2 Label"
+    },
+    {
+      "type": "url",
+      "id": "button_link_2",
+      "label": "Button 2 Link"
+    },
+    {
+      "type": "header",
+      "content": "Colors"
+    },
+    {
+        "type": "color",
+        "id": "text_color",
+        "label": "Text Color",
+        "default": "#000000"
+    },
+    {
+        "type": "checkbox",
+        "id": "button_transparent",
+        "label": "Transparent Buttons",
+        "default": true
+    },
+    {
+        "type": "color",
+        "id": "button_bg_color",
+        "label": "Primary Button Background",
+        "default": "#ffffff",
+        "info": "Used if Transparent Buttons is unchecked"
+    },
+    {
+        "type": "color",
+        "id": "button_text_color",
+        "label": "Primary Button Text",
+        "default": "#000000"
+    },
+    {
+        "type": "color",
+        "id": "button_bg_color_inverse",
+        "label": "Secondary Button Text (Hover)",
+        "default": "#ffffff"
+    },
+    {
+      "type": "header",
+      "content": "Section Padding"
+    },
+    {
+      "type": "range",
+      "id": "padding_top",
+      "min": 0,
+      "max": 100,
+      "step": 4,
+      "unit": "px",
+      "label": "Top Padding",
+      "default": 0
+    },
+    {
+      "type": "range",
+      "id": "padding_bottom",
+      "min": 0,
+      "max": 100,
+      "step": 4,
+      "unit": "px",
+      "label": "Bottom Padding",
+      "default": 0
+    }
+  ],
+  "presets": [
+    {
+      "name": "Hero Banner",
+      "category": "General"
+    }
+  ]
+}
+{% endschema %}

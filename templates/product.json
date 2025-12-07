@@ -1,0 +1,48 @@
+/*
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin theme editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
+ */
+{
+  "sections": {
+    "main-product": {
+      "type": "main-product",
+      "settings": {
+        "image_opacity": 100,
+        "text_alignment": "left",
+        "title_size": 40,
+        "price_size": 24,
+        "button_alignment": "flex-start",
+        "button_bg_color": "#000000",
+        "button_text_color": "#ffffff",
+        "text_color": "#121212",
+        "padding_top": 36,
+        "padding_bottom": 36
+      }
+    },
+    "featured_collection_YFzMPQ": {
+      "type": "featured-collection",
+      "name": "Featured Collection",
+      "settings": {
+        "title": "Other Items from Our Collection",
+        "title_alignment": "center",
+        "collection": "cool-and-crazy",
+        "product_limit": 8,
+        "columns_desktop": 4,
+        "bg_color": "#ffffff",
+        "text_color": "#121212",
+        "card_text_alignment": "left",
+        "padding_top": 36,
+        "padding_bottom": 36
+      }
+    }
+  },
+  "order": [
+    "main-product",
+    "featured_collection_YFzMPQ"
+  ]
+}

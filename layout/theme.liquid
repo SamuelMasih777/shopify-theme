@@ -1,0 +1,34 @@
+<html>
+    <head>
+        <title>{{ page_title }}</title>
+        {{ 'theme.css' | asset_url | stylesheet_tag }}
+        {%- liquid 
+          assign body_font = settings.type_body_font
+          assign header_font = settings.type_header_font
+        -%}
+        <style>
+          {{ body_font | font_face: font_display: 'swap' }}
+          {{ header_font | font_face: font_display: 'swap' }}
+          
+          :root {
+            --font-body-family: {{ body_font.family }}, {{ body_font.fallback_families }};
+            --font-body-style: {{ body_font.style }};
+            --font-body-weight: {{ body_font.weight }};
+
+            --font-heading-family: {{ header_font.family }}, {{ header_font.fallback_families }};
+            --font-heading-style: {{ header_font.style }};
+            --font-heading-weight: {{ header_font.weight }};
+          }
+        </style>
+        {{ content_for_header }}
+        <script src="{{ 'shopify-money.js' | asset_url }}" defer ></script>
+        <script src="{{ 'cart.js' | asset_url }}" defer ></script>
+        <script src="{{ 'theme.js' | asset_url }}" defer ></script>
+    </head>
+    <body>
+        {% sections 'header-group' %}
+        {{ content_for_layout }}
+        {% section 'sidebar' %}
+        {% sections 'footer-group' %}   
+    </body>
+</html>

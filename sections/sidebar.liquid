@@ -1,0 +1,53 @@
+<side-bar-drawer class="side-bar-drawer">
+  <div class="side-bar-drawer__overlay"></div>
+  <div class="side-bar-drawer__content">
+    <side-cart>
+      <div class="side-cart__header">
+        <h2 class="side-cart__title">Shopping Cart</h2>
+        <button class="side-bar-close" aria-label="Close cart">
+          <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="icon icon-close"><line x1="18" y1="6" x2="6" y2="18"></line><line x1="6" y1="6" x2="18" y2="18"></line></svg>
+        </button>
+      </div>
+
+      <div id="cart-items" class="side-cart__items">
+        {% for item in cart.items %}
+          {% render 'side-cart-items', item: item %}
+        {% endfor %}
+        {% if cart.item_count == 0 %}
+          <div class="side-cart-empty">
+            <p>Your cart is empty</p>
+          </div>
+        {% endif %}
+      </div>
+
+      <div class="side-cart__footer">
+        <div id="cart-total" class="side-cart__total">
+          <span>Total</span>
+          <span>{{ cart.total_price | money }}</span>
+        </div>
+
+        <form action="{{ routes.cart_url }}" method="post">
+           <button type="submit" name="checkout" class="button button--primary button--full-width">Checkout</button>
+        </form>
+      </div>
+
+      <template id="side-cart-item">
+        {% render 'side-cart-items' %}
+      </template>
+
+    </side-cart>
+  </div>
+</side-bar-drawer>
+{{ 'side-cart.css' | asset_url | stylesheet_tag }}
+
+{% schema %}
+{
+  "name": "Sidebar Cart",
+  "settings": [],
+  "presets": [
+    {
+      "name": "Sidebar Cart"
+    }
+  ]
+}
+{% endschema %}

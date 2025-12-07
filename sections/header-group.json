@@ -1,0 +1,43 @@
+/*
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin theme editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
+ */
+{
+  "type": "header",
+  "name": "Header Group",
+  "sections": {
+    "announcement_bar_CGiLPt": {
+      "type": "announcement-bar",
+      "name": "Announcement Bar",
+      "settings": {
+        "show_announcement": true,
+        "text": "Welcome to \"The Krazee\"",
+        "link": "",
+        "bg_color": "#d5a800",
+        "text_color": "#ffffff",
+        "text_alignment": "center",
+        "font_size": 14
+      }
+    },
+    "header": {
+      "type": "header",
+      "settings": {
+        "menu": "main-menu",
+        "bg_color": "#ffffff",
+        "text_color": "#121212",
+        "logo_width": 110,
+        "padding_vertical": 0,
+        "enable_sticky": true
+      }
+    }
+  },
+  "order": [
+    "announcement_bar_CGiLPt",
+    "header"
+  ]
+}
